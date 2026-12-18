@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b589176a34b344b9ccbee2b7e7114a, type: 3}
+  m_Name: Meta
+  m_EditorClassIdentifier: VRM::VRM.VRMMetaObject
+  ExporterVersion: UniVRM-0.53.0
+  Title: "Tda \u521D\u97F3\u30DF\u30AF V4x (Jjinomu)"
+  Version: 
+  Author: 
+  ContactInformation: 
+  Reference: "tda  \u521D\u97F3\u30DF\u30AFv4x\u306B\u3088\u3063\u3066\u7DE8\u96C6
+    jjinomu\r\n\u30E2\u30C7\u30EB\u306F\u7121\u3044\u30A8\u30C3\u30B8\u30E9\u30A4\u30F3\u3068\u6700\u3082\u3088\u304F\u4F3C\u5408\u3044\u307E\u3059\uFF01\r\n---\r\n\u30AF\u30EC\u30B8\u30C3\u30C8\uFF1Atda/jjinomu\r\ncopyright:
+    crypton future media\r\n\u8A2D\u8A08: ixima\r\n---\r\n\u25A1 \u30E2\u30C7\u30EB\u306F
+    \u521D\u97F3\u30DF\u30AF\u3068\u3057\u3066\u6B8B\u308B\u5834\u5408\u3092\u9664\u304D\u3001\u7DE8\u96C6\u3092\u63A7\u3048\u307E\u3059\r\n\u25A1
+    \u305D\u308C\u306F\u500B\u4EBA\u7684\u306A\u4F7F\u7528\u306E\u307F\u3092\u76EE\u7684\u3068\u3057\u3066\u3044\u306A\u3044\u9650\u308A\u3001\u3053\u306E\u30E2\u30C7\u30EB\u306E\u306A\u3044\u5869\u57FA\u304C\u751F\u7523\u3055\u308C\u3066\u3044\u308B\u5FC5\u8981\u304C\u3042\u308A\u307E\u3059\r\n\u25A1
+    \u30CE\u30FCR-18\u307E\u305F\u306F\u5546\u7528\u5229\u7528\r\n\u25A1 \u6012\u3089\u307E\u305F\u306F\u4ED6\u306E\u4EBA\u3084\u6587\u5B57\u3092\u8EFD\u8996\u3059\u308B\u305F\u3081\u306B\u3053\u306E\u30E2\u30C7\u30EB\u3092\u4F7F\u7528\u3057\u306A\u3044\u3067\u304F\u3060\u3055\u3044\r\n\u25A1
+    \u3082\u540C\u69D8\u306B\u6301\u3063tda\u3092\u5229\u7528\u898F\u7D04\u3092\u53C2\u7167\u3057\u3066\u304F\u3060\u3055\u3044\r\n\u25A1
+    \u30AF\u30EC\u30B8\u30C3\u30C8\u4F7F\u7528\uFF1Atda/ jjinomu"
+  Thumbnail: {fileID: 2800000, guid: ad0271f1ff88581469239a69b92d1ce1, type: 3}
+  AllowedUser: 2
+  ViolentUssage: 1
+  SexualUssage: 1
+  CommercialUssage: 1
+  OtherPermissionUrl: 
+  LicenseType: 1
+  OtherLicenseUrl: 
