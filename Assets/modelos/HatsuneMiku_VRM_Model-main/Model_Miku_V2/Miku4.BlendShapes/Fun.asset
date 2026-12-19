@@ -15,6 +15,9 @@ MonoBehaviour:
   m_prefab: {fileID: 0}
   BlendShapeName: Fun
   Preset: 11
-  Values: []
+  Values:
+  - RelativePath: Root
+    Index: 50
+    Weight: 100
   MaterialValues: []
   IsBinary: 0
