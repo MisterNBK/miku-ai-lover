@@ -24,6 +24,9 @@ namespace MikuAssistant.Interaction
         private AvatarHitbox selectedHitbox;
         private float pressTime;
         private bool isHolding;
+        public bool HoldingAvatar => isHolding;
+        public int BlockThroughFrame { get; set; } = -1;
+        public bool MenuOpen { get; set; }
         private bool dragStarted;
 
         public event Action<AvatarBodyPart> OnAvatarClicked;
@@ -39,7 +42,7 @@ namespace MikuAssistant.Interaction
 
         private void Update()
         {
-            if (mainCamera == null || dragController == null)
+            if (MenuOpen || Time.frameCount <= BlockThroughFrame || mainCamera == null || dragController == null)
                 return;
 
 #if ENABLE_INPUT_SYSTEM
@@ -120,7 +123,7 @@ namespace MikuAssistant.Interaction
                 selectedHitbox = null;
             }
 
-            if (rightPressed && GetHitbox(position) != null)
+            if (!isHolding && rightPressed && GetHitbox(position) != null)
             {
                 OnContextMenuRequested?.Invoke();
 

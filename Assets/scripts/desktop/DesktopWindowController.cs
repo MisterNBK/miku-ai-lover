@@ -24,6 +24,12 @@ namespace MikuAssistant.Desktop
 
         public bool IsReady { get; private set; }
 
+        public bool AlwaysOnTopEnabled => alwaysOnTop;
+
+public void ToggleAlwaysOnTop()
+{
+    SetAlwaysOnTop(!alwaysOnTop);
+}
         private IEnumerator Start()
         {
             Application.runInBackground = true;

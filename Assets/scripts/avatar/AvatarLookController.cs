@@ -24,6 +24,22 @@ namespace MikuAssistant.Avatar
         [Range(0f, 1f)]
         [SerializeField] private float headWeight = 0.5f;
 
+        [Header("Preferências")]
+[SerializeField]
+private bool followCursor = true;
+
+public bool FollowCursorEnabled => followCursor;
+
+public void SetFollowCursor(bool enabled)
+{
+    followCursor = enabled;
+}
+
+public void ToggleFollowCursor()
+{
+    SetFollowCursor(!followCursor);
+}
+
         private Transform head;
         private float currentYaw;
         private float currentPitch;
@@ -120,21 +136,24 @@ namespace MikuAssistant.Avatar
         }
 
         private bool CanFollowCursor()
-        {
-            if (assistant == null)
-                return true;
+{
+    if (!followCursor)
+        return false;
 
-            switch (assistant.CurrentState)
-            {
-                case AssistantState.Sleeping:
-                case AssistantState.Dancing:
-                case AssistantState.Dragging:
-                    return false;
+    if (assistant == null)
+        return true;
 
-                default:
-                    return true;
-            }
-        }
+    switch (assistant.CurrentState)
+    {
+        case AssistantState.Sleeping:
+        case AssistantState.Dancing:
+        case AssistantState.Dragging:
+            return false;
+
+        default:
+            return true;
+    }
+}
 
         private void OnAnimatorIK(int layerIndex)
         {
