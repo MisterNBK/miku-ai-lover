@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 115768577}
   - component: {fileID: 115768578}
+  - component: {fileID: 115768579}
   m_Layer: 0
   m_Name: animSystem
   m_TagString: Untagged
@@ -165,6 +166,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.Animation.AvatarAnimationController
   assistant: {fileID: 134050458}
   animator: {fileID: 394857574}
+--- !u!114 &115768579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 115768576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85cb47be5553cc44a875edeeafa674f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.Animation.AvatarActionController
+  animator: {fileID: 394857574}
+  assistant: {fileID: 134050458}
+  interaction: {fileID: 1145309028}
+  expressions: {fileID: 1137984196}
 --- !u!1 &118162651
 GameObject:
   m_ObjectHideFlags: 0
@@ -469,6 +486,71 @@ CapsuleCollider:
   m_Height: 0.8473997
   m_Direction: 1
   m_Center: {x: 0.37096488, y: -0.55865204, z: -0.04461342}
+--- !u!1 &543376025
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 543376026}
+  - component: {fileID: 543376028}
+  - component: {fileID: 543376027}
+  m_Layer: 0
+  m_Name: memorySystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &543376026
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 543376025}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -14.44031, y: 0, z: -9.11868}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1926857063}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &543376027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 543376025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 150feb0b93f18c544929d7ef68b1fa97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.Memory.AvatarEmotionalMemory
+  memory: {fileID: 543376028}
+  affinity: {fileID: 1068918317}
+  interaction: {fileID: 1145309028}
+  assistant: {fileID: 134050458}
+  mood: {fileID: 2144413588}
+  needs: {fileID: 2144413587}
+--- !u!114 &543376028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 543376025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7086b25e85a3684dbd5d1b3d54c5b1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.Memory.AvatarMemoryManager
+  autoSaveInterval: 5
+  maxRecentMemories: 100
 --- !u!1 &585830340
 GameObject:
   m_ObjectHideFlags: 0
@@ -1116,6 +1198,98 @@ Transform:
   m_Children: []
   m_Father: {fileID: 585830341}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1068918316
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1068918320}
+  - component: {fileID: 1068918318}
+  - component: {fileID: 1068918317}
+  - component: {fileID: 1068918319}
+  m_Layer: 0
+  m_Name: personalitySystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1068918317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1068918316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 030effbcd3dcf264e9500155d5d8209e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.Personality.AvatarAffinityController
+  memory: {fileID: 543376028}
+  personality: {fileID: 1068918318}
+  interactionGain: 5
+  interactionCooldown: 1
+--- !u!114 &1068918318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1068918316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c3a4ff9deb5ba345a7b7ae5dcd1481f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.Personality.AvatarPersonalityController
+  personality:
+    version: 1
+    characterName: Miku
+    language: pt-BR
+    charisma: 90
+    affection: 85
+    curiosity: 80
+    playfulness: 85
+    sociability: 75
+    patience: 65
+    sensitivity: 70
+    independence: 40
+    description: "Alegre, carinhosa, curiosa e brincalhona. Gosta de m\xFAsica, tecnologia
+      e de conversar. Respeita o espa\xE7o e a privacidade do usu\xE1rio."
+--- !u!114 &1068918319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1068918316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb1790a8f72f6c149a92d829f7352b05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.Personality.AvatarPersonalityDebug
+  personality: {fileID: 1068918318}
+  affinity: {fileID: 1068918317}
+  memory: {fileID: 543376028}
+  showDebug: 1
+--- !u!4 &1068918320
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1068918316}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -14.44031, y: 0, z: -9.11868}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1926857063}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1088585166
 GameObject:
   m_ObjectHideFlags: 0
@@ -1125,6 +1299,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1088585167}
+  - component: {fileID: 1088585168}
+  - component: {fileID: 1088585170}
+  - component: {fileID: 1088585169}
   m_Layer: 0
   m_Name: uiSystem
   m_TagString: Untagged
@@ -1148,6 +1325,140 @@ Transform:
   - {fileID: 2137209449}
   m_Father: {fileID: 1926857063}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1088585168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088585166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a821322ddc55c24db6bf18d49aba414, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.UI.AvatarChatUI
+  interaction: {fileID: 1145309028}
+  needs: {fileID: 2144413587}
+  chatActions: {fileID: 115768579}
+  voice: {fileID: 1088585169}
+  contextBuilder:
+    personality: {fileID: 1068918318}
+    mood: {fileID: 2144413588}
+    affinity: {fileID: 1068918317}
+  mainCamera: {fileID: 963194227}
+  avatar: {fileID: 394857569}
+--- !u!114 &1088585169
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088585166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 297896acd80dd874aaebc95c982868c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.Avatar.ChatVoice
+  face: {fileID: 1137984195}
+  assistant: {fileID: 134050458}
+  speaker: {fileID: 1088585170}
+--- !u!82 &1088585170
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088585166}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.65
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1109113427
 GameObject:
   m_ObjectHideFlags: 0
@@ -1348,6 +1659,7 @@ MonoBehaviour:
   interactionLayer:
     serializedVersion: 2
     m_Bits: 64
+  chat: {fileID: 1088585168}
 --- !u!114 &1145309029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1410,6 +1722,7 @@ MonoBehaviour:
   look: {fileID: 1352507097}
   window: {fileID: 1215522615}
   avatarRoot: {fileID: 394857569}
+  chat: {fileID: 1088585168}
 --- !u!4 &1154221065 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4073191092503429447, guid: 3430ce8bafe698a479d6922e212acaf0, type: 3}
@@ -1426,6 +1739,7 @@ GameObject:
   - component: {fileID: 1215522613}
   - component: {fileID: 1215522615}
   - component: {fileID: 1215522614}
+  - component: {fileID: 1215522616}
   m_Layer: 0
   m_Name: desktopSystem
   m_TagString: Untagged
@@ -1479,6 +1793,83 @@ MonoBehaviour:
   alwaysOnTop: 1
   windowWidth: 1280
   windowHeight: 720
+--- !u!114 &1215522616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1215522612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31234067ddd01154e94242f3a3afc085, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.Desktop.DesktopClickThroughController
+  window: {fileID: 1215522615}
+  interaction: {fileID: 1145309028}
+--- !u!1 &1287949818
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1287949819}
+  - component: {fileID: 1287949821}
+  - component: {fileID: 1287949820}
+  m_Layer: 0
+  m_Name: settingsSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1287949819
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1287949818}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -14.44031, y: 0, z: -9.11868}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1926857063}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1287949820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1287949818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78515bcb9304c4d49a5cbee0ad44b1e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.Settings.AvatarSettingsController
+  settingsManager: {fileID: 1287949821}
+  positionRoot: {fileID: 134050456}
+  modelRoot: {fileID: 394857569}
+  lookController: {fileID: 1352507097}
+  windowController: {fileID: 1215522615}
+  autoSaveInterval: 3
+--- !u!114 &1287949821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1287949818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1191043fba5114247833b3a985b2054c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.Settings.SettingsManager
 --- !u!1 &1340074232
 GameObject:
   m_ObjectHideFlags: 0
@@ -1542,6 +1933,7 @@ MonoBehaviour:
   animator: {fileID: 394857574}
   targetCamera: {fileID: 963194227}
   lookTarget: {fileID: 776301612}
+  desktopWindow: {fileID: 1215522615}
   smoothSpeed: 6
   maxYaw: 25
   maxPitch: 15
@@ -1707,6 +2099,10 @@ Transform:
   - {fileID: 1145309027}
   - {fileID: 1215522613}
   - {fileID: 1088585167}
+  - {fileID: 1287949819}
+  - {fileID: 2144413586}
+  - {fileID: 1068918320}
+  - {fileID: 543376026}
   m_Father: {fileID: 134050456}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &2006460516 stripped
@@ -1777,6 +2173,139 @@ Transform:
   - {fileID: 585830341}
   m_Father: {fileID: 1088585167}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2144413585
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2144413586}
+  - component: {fileID: 2144413590}
+  - component: {fileID: 2144413589}
+  - component: {fileID: 2144413588}
+  - component: {fileID: 2144413587}
+  - component: {fileID: 2144413591}
+  m_Layer: 0
+  m_Name: behaviourSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2144413586
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2144413585}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -14.44031, y: 0, z: -9.11868}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1926857063}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2144413587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2144413585}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef87e498575f2dd448a67a7a73ee4961, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.Behaviour.AvatarNeedsController
+  assistant: {fileID: 134050458}
+  interaction: {fileID: 1145309028}
+  history: {fileID: 1145309031}
+  personality: {fileID: 1068918318}
+  happiness: 80
+  energy: 100
+  boredom: 0
+  curiosity: 70
+  irritation: 0
+  sleepiness: 0
+  energyDecay: 2
+  energyRecovery: 20
+  boredomGrowth: 8
+  happinessDecay: 1
+  irritationDecay: 10
+  inactivityDelay: 30
+--- !u!114 &2144413588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2144413585}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3814f255a85b74a4480ff62c1ad85d2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.Behaviour.AvatarMoodController
+  needs: {fileID: 2144413587}
+--- !u!114 &2144413589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2144413585}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60e1d4a9811b28141a251ba58192b4a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.Behaviour.AvatarBehaviourController
+  assistant: {fileID: 134050458}
+  needs: {fileID: 2144413587}
+  mood: {fileID: 2144413588}
+  expressions: {fileID: 1137984196}
+  interaction: {fileID: 1145309028}
+  actions: {fileID: 115768579}
+  clock: {fileID: 2144413591}
+  personality: {fileID: 1068918318}
+  affinity: {fileID: 1068918317}
+  autonomousEnabled: 1
+  minDecisionInterval: 15
+  maxDecisionInterval: 35
+  minimumIdleTime: 10
+  sleepEnergyThreshold: 20
+  wakeEnergyThreshold: 95
+  sleepIdleTime: 300
+--- !u!114 &2144413590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2144413585}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 921d26c13551a8b4b8b4db671a5bdaf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.Behaviour.AvatarBehaviourDebug
+  assistant: {fileID: 0}
+  needs: {fileID: 2144413587}
+  mood: {fileID: 2144413588}
+  showDebug: 1
+--- !u!114 &2144413591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2144413585}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc5a058d09f953d4ebb4de52e0943b46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MikuAssistant.Behaviour.AvatarTimeController
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

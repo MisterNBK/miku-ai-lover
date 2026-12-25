@@ -17,6 +17,7 @@ namespace MikuAssistant.Interaction
         [SerializeField] AvatarLookController look;
         [SerializeField] DesktopWindowController window;
         [SerializeField] Transform avatarRoot;
+        [SerializeField] MikuAssistant.UI.AvatarChatUI chat;
 
         RectTransform canvasRoot, panel;
         CanvasGroup fade;
@@ -147,7 +148,8 @@ namespace MikuAssistant.Interaction
             int hover = -1;
             for (int i=0; i<rows.Length; i++)
             {
-                bool over = i>=2 && RectTransformUtility.RectangleContainsScreenPoint(rows[i].rectTransform,p);
+                bool over = (i >= 2 || (i == 0 && chat)) &&
+                    RectTransformUtility.RectangleContainsScreenPoint(rows[i].rectTransform,p);
                 if (over) hover = i;
                 rows[i].color = over ? new Color32(36,83,85,255) : new Color32(37,45,59,255);
             }
@@ -163,6 +165,10 @@ namespace MikuAssistant.Interaction
         {
             switch (index)
             {
+                case 0:
+                    Close();
+                    if (chat) chat.Open();
+                    return;
                 case 2:
                     assistant.SetState(assistant.CurrentState == AssistantState.Dancing
                         ? AssistantState.Idle : AssistantState.Dancing);
@@ -205,7 +211,7 @@ namespace MikuAssistant.Interaction
         void Refresh()
         {
             status.text = assistant.CurrentState + "   /   Tamanho " + Mathf.RoundToInt(size*100) + "%";
-            labels[0].text = "Conversar                         Em breve";
+            labels[0].text = chat ? "Conversar" : "Conversar (indisponível)";
             labels[1].text = "Escutar                             Em breve";
             labels[2].text = assistant.CurrentState == AssistantState.Dancing ? "Parar de dançar" : "Dançar";
             labels[3].text = assistant.CurrentState == AssistantState.Sleeping ? "Acordar" : "Dormir";
@@ -260,7 +266,8 @@ namespace MikuAssistant.Interaction
                 rows[i] = r.gameObject.AddComponent<Image>();
                 rows[i].color = new Color32(37,45,59,255);
                 Color tone = Color.white;
-                if (i<2) tone = new Color32(154,167,183,255);
+                if (i==1) tone = new Color32(154,167,183,255);
+                if (i==0) tone = Mint;
                 if (i==9) tone = Pink;
                 labels[i] = Label(r,"",1,15,tone);
             }

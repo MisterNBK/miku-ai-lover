@@ -16,6 +16,7 @@ namespace MikuAssistant.Behaviour
 
         [SerializeField]
         private AvatarInteractionHistory history;
+        [SerializeField] private MikuAssistant.Personality.AvatarPersonalityController personality;
 
         [Header("Necessidades")]
 
@@ -71,7 +72,7 @@ namespace MikuAssistant.Behaviour
             if (interaction == null)
                 return;
 
-            interaction.OnAvatarClicked += HandleClick;
+            interaction.BeforeAvatarClicked += HandleClick;
             interaction.OnDragStarted += RegisterActivity;
             interaction.OnDragEnded += RegisterActivity;
             interaction.OnContextMenuRequested += RegisterActivity;
@@ -82,7 +83,7 @@ namespace MikuAssistant.Behaviour
             if (interaction == null)
                 return;
 
-            interaction.OnAvatarClicked -= HandleClick;
+            interaction.BeforeAvatarClicked -= HandleClick;
             interaction.OnDragStarted -= RegisterActivity;
             interaction.OnDragEnded -= RegisterActivity;
             interaction.OnContextMenuRequested -= RegisterActivity;
@@ -129,7 +130,8 @@ namespace MikuAssistant.Behaviour
             // registrado pelo controlador de reações.
             if (recentClicks >= 7)
             {
-                irritation += 15f;
+                float patience = personality ? personality.GetPatienceMultiplier() : 1f;
+                irritation += 15f * Mathf.Clamp(2f - patience, 0.8f, 1.2f);
                 happiness -= 5f;
 
                 ClampValues();

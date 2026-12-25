@@ -2,6 +2,9 @@ using UnityEngine;
 using VRM;
 using MikuAssistant.Core;
 using MikuAssistant.Interaction;
+using MikuAssistant.Personality;
+using MikuAssistant.Animation;
+using static MikuAssistant.Animation.AvatarActionLibrary;
 
 namespace MikuAssistant.Behaviour
 {
@@ -23,6 +26,12 @@ namespace MikuAssistant.Behaviour
 
         [SerializeField]
         private AvatarInteractionController interaction;
+        [SerializeField] private AvatarActionController actions;
+        [SerializeField] private AvatarTimeController clock;
+        [SerializeField] private AvatarPersonalityController personality;
+        [SerializeField] private AvatarAffinityController affinity;
+        public AvatarActionController Actions => actions;
+        public float NextDecisionIn => Mathf.Max(0, nextDecisionTime - Time.unscaledTime);
 
         [Header("Comportamento autônomo")]
 
@@ -97,7 +106,8 @@ namespace MikuAssistant.Behaviour
 
             automaticSleep = false;
 
-            if (assistant.CurrentState != AssistantState.Idle)
+            if (assistant.CurrentState != AssistantState.Idle ||
+                (interaction && (interaction.MenuOpen || interaction.HoldingAvatar)))
                 return;
 
             bool exhausted = needs.Energy <= 5f;
@@ -111,7 +121,7 @@ if (exhausted || tiredAndIdle)
     Sleep();
     return;
 }
-            if (Time.unscaledTime < nextDecisionTime)
+            if ((actions && actions.IsPlayingAction) || Time.unscaledTime < nextDecisionTime)
                 return;
 
             if (needs.IdleTime < minimumIdleTime)
@@ -127,15 +137,25 @@ if (exhausted || tiredAndIdle)
 
         private void ExecuteBehaviour()
         {
+            var profile = personality ? personality.CurrentPersonality : null;
+            float familiarity = affinity ? Mathf.Clamp01(affinity.Affinity / 100f) : 0f;
+            float initiative = profile == null ? 1f :
+                Mathf.Clamp(0.7f + (profile.independence + profile.sociability) * 0.003f, 0.7f, 1.3f);
+            float affection = personality ? personality.GetAffectionMultiplier() : 1f;
+            float warmth = Mathf.Clamp(affection * (0.85f + 0.3f * familiarity), 0.7f, 1.4f);
+            float intensity = profile == null ? 1f :
+                Mathf.Clamp(0.8f + (profile.charisma + profile.sensitivity) * 0.002f, 0.8f, 1.2f);
+            TryMovement(initiative, familiarity, profile);
+
             switch (mood.CurrentMood)
             {
                 case AvatarMood.Happy:
 
-                    if (Random.value <= 0.4f)
+                    if (Random.value <= 0.4f * warmth)
                     {
                         expressions.PlayExpression(
                             BlendShapePreset.Joy,
-                            0.5f,
+                            0.5f * intensity,
                             2f
                         );
 
@@ -198,6 +218,25 @@ if (exhausted || tiredAndIdle)
             }
         }
 
+        private void TryMovement(float initiative, float familiarity, AvatarPersonality profile)
+        {
+            if (!actions || needs.Energy <= 25f) return;
+            string id = mood.CurrentMood switch
+            {
+                AvatarMood.Neutral or AvatarMood.Curious => Reflect,
+                AvatarMood.Happy => MusicIdle,
+                AvatarMood.Excited => ShortDance,
+                AvatarMood.Bored => Random.value < 0.5f ? Reflect : MusicIdle,
+                _ => null
+            };
+            if (id == null) return;
+            float trait = id == Reflect ? (profile?.curiosity ?? 50f) : (profile?.playfulness ?? 50f);
+            float chance = mood.CurrentMood == AvatarMood.Neutral ? 0.12f : 0.32f;
+            chance *= initiative * Mathf.Lerp(0.75f, 1.25f, trait / 100f);
+            chance *= (clock ? clock.Activity : 1f) * (1f + familiarity * 0.2f);
+            if (Random.value < Mathf.Min(0.65f, chance)) actions.PlayAction(id);
+        }
+
         private void Sleep()
         {
             automaticSleep = true;
@@ -244,6 +283,7 @@ if (exhausted || tiredAndIdle)
         public void SetAutonomousEnabled(bool enabled)
         {
             autonomousEnabled = enabled;
+            if (!enabled && actions) actions.CancelAction();
         }
     }
 }

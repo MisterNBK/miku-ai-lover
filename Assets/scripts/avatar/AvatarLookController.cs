@@ -14,6 +14,7 @@ namespace MikuAssistant.Avatar
         [SerializeField] private Animator animator;
         [SerializeField] private Camera targetCamera;
         [SerializeField] private Transform lookTarget;
+        [SerializeField] private MikuAssistant.Desktop.DesktopWindowController desktopWindow;
 
         [Header("Configuracoes")]
         [SerializeField] private float smoothSpeed = 6f;
@@ -121,6 +122,9 @@ public void ToggleFollowCursor()
 
         private Vector3 GetMousePosition()
         {
+            if (desktopWindow && desktopWindow.TryGetCursorPosition(out var cursor))
+                return cursor;
+
 #if ENABLE_INPUT_SYSTEM
             if (Mouse.current != null)
                 return Mouse.current.position.ReadValue();

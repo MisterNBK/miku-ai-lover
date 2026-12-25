@@ -26,6 +26,26 @@ namespace MikuAssistant.Desktop
 
         public bool AlwaysOnTopEnabled => alwaysOnTop;
 
+        // O player pode deixar de receber WM_MOUSEMOVE quando o clique atravessa a janela.
+        public bool TryGetCursorPosition(out Vector2 position)
+        {
+            position = default;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (!IsReady || !WindowsNative.GetCursorPos(out var point) ||
+                !WindowsNative.ScreenToClient(WindowHandle, ref point) ||
+                !WindowsNative.GetClientRect(WindowHandle, out var rect) ||
+                rect.Right <= 0 || rect.Bottom <= 0)
+                return false;
+
+            position = new Vector2(
+                point.X * (float)Screen.width / rect.Right,
+                (rect.Bottom - 1 - point.Y) * (float)Screen.height / rect.Bottom);
+            return true;
+#else
+            return false;
+#endif
+        }
+
 public void ToggleAlwaysOnTop()
 {
     SetAlwaysOnTop(!alwaysOnTop);

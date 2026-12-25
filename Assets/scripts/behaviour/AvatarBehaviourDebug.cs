@@ -28,7 +28,7 @@ namespace MikuAssistant.Behaviour
                 return;
 
             GUILayout.BeginArea(
-                new Rect(10, 10, 280, 330),
+                new Rect(Mathf.Max(0, (Screen.width - 280) / 2), 10, 280, 440),
                 GUI.skin.box
             );
 
@@ -58,6 +58,18 @@ namespace MikuAssistant.Behaviour
                 $"Inatividade: {needs.IdleTime:F1}s"
             );
 
+            var behaviour = GetComponent<AvatarBehaviourController>();
+            var clock = GetComponent<AvatarTimeController>();
+            if (clock) GUILayout.Label($"{System.DateTime.Now:HH:mm} • {clock.Current}");
+            if (behaviour && behaviour.Actions)
+            {
+                var actions = behaviour.Actions;
+                GUILayout.Label($"Decisão em {behaviour.NextDecisionIn:F0}s • {actions.CurrentAction ?? "Livre"} {actions.Remaining:F1}s");
+                GUILayout.BeginHorizontal();
+                foreach (var id in new[] { "Reflect", "MusicIdle", "ShortDance" })
+                    if (GUILayout.Button(id)) actions.PlayAction(id);
+                GUILayout.EndHorizontal();
+            }
             GUILayout.EndArea();
 
 #endif

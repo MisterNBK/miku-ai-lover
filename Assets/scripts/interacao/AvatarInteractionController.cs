@@ -27,8 +27,12 @@ namespace MikuAssistant.Interaction
         public bool HoldingAvatar => isHolding;
         public int BlockThroughFrame { get; set; } = -1;
         public bool MenuOpen { get; set; }
+        [SerializeField] private MikuAssistant.UI.AvatarChatUI chat;
+        public bool IsOverChat(Vector2 position) => chat && chat.Contains(position);
         private bool dragStarted;
 
+        // Necessidades consultam o histórico antes de a reação registrar o clique atual.
+        internal event Action<AvatarBodyPart> BeforeAvatarClicked;
         public event Action<AvatarBodyPart> OnAvatarClicked;
         public event Action OnDragStarted;
         public event Action OnDragEnded;
@@ -65,6 +69,9 @@ namespace MikuAssistant.Interaction
             bool released = Input.GetMouseButtonUp(0);
             bool rightPressed = Input.GetMouseButtonDown(1);
 #endif
+
+            // Um arraste iniciado no avatar continua mesmo ao atravessar o painel.
+            if (!isHolding && IsOverChat(position)) return;
 
             if (pressed)
             {
@@ -108,6 +115,7 @@ namespace MikuAssistant.Interaction
                 }
                 else if (selectedHitbox != null)
                 {
+                    BeforeAvatarClicked?.Invoke(selectedHitbox.BodyPart);
                     OnAvatarClicked?.Invoke(
                         selectedHitbox.BodyPart
                     );
@@ -129,6 +137,11 @@ namespace MikuAssistant.Interaction
 
                 Debug.Log("[Interaction] Menu solicitado");
             }
+        }
+
+        public bool IsOverAvatar(Vector2 position)
+        {
+            return mainCamera && mainCamera.pixelRect.Contains(position) && GetHitbox(position) != null;
         }
 
         private AvatarHitbox GetHitbox(Vector2 position)
