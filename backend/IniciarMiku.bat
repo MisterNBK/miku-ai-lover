@@ -6,4 +6,4 @@ if not exist "Builds\LocalAI\venv\Scripts\pythonw.exe" (
     pause
     exit /b 1
 )
-start "" "Builds\LocalAI\venv\Scripts\pythonw.exe" -B "backend\launcher.py" --voice
+start "" "Builds\LocalAI\venv\Scripts\pythonw.exe" -B "backend\launcher.py" --continuous65r3

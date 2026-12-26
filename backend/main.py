@@ -10,9 +10,11 @@ from pydantic import BaseModel, Field, ConfigDict
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from personality import Context, guidance
 from speech import speech
+from dictation import transcribe
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 app.post("/speech")(speech)
+app.post("/transcribe")(transcribe)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
 MODEL = "qwen3:4b"
 TONES = ("neutral", "happy", "playful", "empathetic", "thoughtful", "musical", "celebrate")

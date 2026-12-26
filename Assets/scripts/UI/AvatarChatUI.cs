@@ -85,6 +85,8 @@ namespace MikuAssistant.UI
 
         private void Hide(bool minimize)
         {
+            if (continuous || confirming) StopLoop();
+            CancelDictation();
             if (!root) return;
             if (interaction) interaction.BlockThroughFrame = Time.frameCount;
             Blur();
@@ -105,7 +107,7 @@ namespace MikuAssistant.UI
 
         private void OnApplicationFocus(bool focused)
         {
-            if (!focused && root) Blur();
+            if (!focused && root) { StopLoop(); CancelDictation(); Blur(); }
         }
 
         private void OnDisable() => Hide(false);
@@ -129,10 +131,17 @@ namespace MikuAssistant.UI
             raycaster.enabled = !blocked;
             if (blocked)
             {
-                if (interaction.MenuOpen || interaction.HoldingAvatar) Blur();
+                if (interaction.MenuOpen || interaction.HoldingAvatar)
+                {
+                    if (continuous || confirming) StopLoop();
+                    CancelDictation();
+                    Blur();
+                }
                 return;
             }
             if (!IsOpen) return;
+            TickLoop();
+            TickDictation();
             if (voiceOn && voice)
                 voiceLabel.text = voice.Unavailable ? "Sem voz" : voice.Busy ? "Silenciar" : "Voz ativa";
             if (Input.GetKeyDown(KeyCode.Escape))
@@ -141,7 +150,7 @@ namespace MikuAssistant.UI
                 return;
             }
 
-            if (focusNextFrame && Application.isFocused)
+            if (focusNextFrame && Application.isFocused && !continuous)
             {
                 focusNextFrame = false;
                 input.Select();
@@ -160,15 +169,15 @@ namespace MikuAssistant.UI
 
         private void Send()
         {
-            if (!IsOpen || interaction.MenuOpen || pending != null) return;
+            if (!IsOpen || interaction.MenuOpen || pending != null || Dictating) return;
             string message = input.text.Trim();
-            focusNextFrame = true;
+            focusNextFrame = !continuous;
             if (message.Length == 0) return;
             if (voice) voice.StopVoice();
             input.text = "";
             DismissChoice();
             Message(message, true);
-            if (MemoryCommand(message)) { Refresh(); return; }
+            if (!continuous && MemoryCommand(message)) { Refresh(); return; }
             pending = new CancellationTokenSource();
             StartCoroutine(RequestReply(message, pending));
             if (needs) needs.RegisterActivity();
@@ -192,11 +201,14 @@ namespace MikuAssistant.UI
             {
                 Message(reply, false);
                 SuggestFact(message);
+                if (continuous && choice) StopLoop();
+                resumeAt = Time.realtimeSinceStartup + 0.45f;
                 if (IsOpen && chatActions) chatActions.ReactToReply(tone, needs && needs.Energy > 25f);
                 if (IsOpen && voiceOn && voice) voice.Speak(reply);
             }
             else
             {
+                if (continuous) StopLoop();
                 if (input.text.Length == 0) input.text = message;
                 Message("Não consegui responder. Verifique o serviço local e tente de novo.", false);
             }
@@ -218,6 +230,8 @@ namespace MikuAssistant.UI
             status.text = busy ? "Pensando..." : connection;
             sendLabel.text = busy ? "Parar" : "Enviar";
             send.interactable = busy || !string.IsNullOrWhiteSpace(input.text);
+            RefreshDictation();
+            RefreshLoop();
             compactLabel.text = busy ? "Miku  •  Digitando..." : "Miku  •  Abrir chat";
         }
 
@@ -383,12 +397,15 @@ namespace MikuAssistant.UI
             input.caretColor = Mint;
             input.navigation = new U.Navigation { mode = U.Navigation.Mode.None };
             send = Button(Card(field, "Enviar", 246, 10, 80, 42, Mint), "Enviar", 15, Ink,
-                () => { if (pending != null) CancelReply(); else Send(); }, out sendLabel);
+                () => { if (continuous) StopLoop(); else if (Dictating) CancelDictation(); else if (pending != null) CancelReply(); else Send(); }, out sendLabel);
             input.onSubmit.AddListener(_ => Send());
             input.onValueChanged.AddListener(_ => Refresh());
-            Label(panel, "Enter envia   •   Shift + Enter pula linha", 18, 431, 246, 24, 13, Muted);
+            talk = Button(Card(panel, "Falar", 18, 430, 82, 28, Mint), "Falar", 14, Ink,
+                () => { if (confirming) StopLoop(); else ToggleDictation(); }, out talkLabel);
+            loopButton = Button(Card(panel, "Contínuo", 108, 430, 149, 28, Surface),
+                "Modo contínuo", 13, Mint, ToggleLoop, out loopLabel);
             Button(Card(panel, "Memórias", 265, 430, 89, 27, Surface), "Memórias", 13, Mint,
-                () => { if (pending == null) { DismissChoice(); ListFacts(); } }, out _);
+                () => { if (pending == null) { if (continuous || confirming) StopLoop(); DismissChoice(); ListFacts(); Refresh(); } }, out _);
         }
     }
 }

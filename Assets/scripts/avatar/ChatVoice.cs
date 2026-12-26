@@ -24,6 +24,7 @@ namespace MikuAssistant.Avatar
         private AudioClip clip;
         public bool Unavailable { get; private set; }
         public bool Busy => request != null || clip;
+        public bool Sleeping => assistant && assistant.CurrentState == AssistantState.Sleeping;
 
         public void Speak(string text)
         {

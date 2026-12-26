@@ -37,6 +37,7 @@ namespace MikuAssistant.UI
             choice.gameObject.SetActive(false);
             Destroy(choice.gameObject);
             choice = null;
+            Refresh();
         }
 
         private void ConfirmFact(string fact, bool remove)

@@ -167,6 +167,38 @@ Autonomia atual: expressões espontâneas quando Idle, sem interromper dança, f
 - ChatVoice e AudioSource em uiSystem referenciam AvatarFaceController e AssistantController. O endpoint local /speech usa Windows PowerShell e System.Speech com voz pt-BR, preferindo Microsoft Maria. Texto via entrada padrão, áudio em memória, PCM16 mono a 22050 Hz e marcas de visemas em amostras. Sincronização aproximada com A/I/U/E/O conforme AudioSource.timeSamples. Sem microfone.
 - 19 testes Python passaram. Play Mode confirmou cinco vogais com Joy, retorno ao neutro da boca e cancelamento. Windows x64 com zero erros e 187 avisos. Testados texto, ativação, duas reproduções, silenciamento, menu, transparência, janela no topo e passagem do mouse. Qualidade auditiva e arraste durante fala ainda não avaliados.
 
+### Ditado local em português
+
+- Builds/Ditado/IniciarMiku.bat usa --dictation. ChatDictation.cs estende AvatarChatUI em uiSystem, sem novas referências de cena. Conversar > Falar ativa o microfone padrão com indicador e contador. Concluir ou 20 s encerram a captura e iniciam a transcrição. Descartar, minimizar, fechar, perder foco ou abrir o menu cancelam o ditado. A entrada permanece editável antes de enviar. TTS independente.
+- /transcribe recebe PCM16 mono 16 kHz em memória. Vosk 0.3.45 e modelo vosk-model-small-pt-0.3 em Builds/LocalAI. Ver backend/README.md. Sem persistência de áudio e sem envio automático ao chat.
+- 22 testes Python passaram. Play Mode com áudio sintético confirmou reconhecimento, preservação do rascunho e cancelamento ao minimizar. Na build Windows, teste breve autorizado com microfone chegou à revisão. Confirmados menu, transparência, janela no topo e click-through. Após ajuste de texto do menu e liberação do clipe, recompilação com zero erros e dois avisos. Microfone não retestado nessa revisão.
+
+### Conversa contínua opcional
+
+- Builds/Conversa/IniciarMiku.bat usa --continuous. ConversationLoop.cs estende AvatarChatUI sem alterações de cena. Campo vazio, Modo contínuo e confirmação Ativar e enviar. O modo começa desligado e não persiste. Falar mantém o ditado manual. ChatVoice.Sleeping bloqueia a escuta durante o sono.
+- SpeechBoundary usa energia do sinal em blocos de 20 ms, cerca de 180 ms de atividade e 1,1 s de pausa. Limite de 20 s por turno com descarte. Reconhecimento e resposta suspendem a escuta. Encerrar, Parar, perda de foco, menu, arraste, minimizar, fechar ou sugestão de memória interrompem o modo. Ruídos podem causar falsos positivos.
+- 22 testes Python passaram. Em Play Mode e na build isolada TesteConversa, ConversationFixture substituiu o microfone por áudio sintético. Confirmação, envio, resposta, TTS e retomada observados. Encerramento manual no Editor e por silêncio no Windows. Na build final sem fixture, zero erros e sete avisos, microfone real testado apenas em Falar com descarte. Menu, transparência, janela no topo e passagem do mouse conferidos.
+- Falha nativa ao sair com Alt+F4. Windows registrou 0xC0000005 em UnityPlayer.dll no deslocamento 0x107b81 no player final e em builds anteriores desde 21/12. O log do player chega a Shutdown. Verificar o código de saída além do log. Causa ainda não determinada.
+
+### Correção do encerramento no Windows
+
+- Usar Builds/Conversa65/IniciarMiku.bat com --continuous65. O projeto original continua em 6000.4.11f1. backend/CompilarWindows65.ps1 compila uma cópia isolada usando o Unity 6000.5.11f1 instalado em paralelo. Builds/Conversa continua sujeito à falha.
+- Símbolos do UnityPlayer indicaram RuntimeStatic<PlatformAccessibilityManager,0>::StaticDestroy na limpeza nativa. Queda compatível com UUM-146676. A tentativa de chamar UiaDisconnectAllProviders ao sair não resolveu e foi revertida. Sem alterações de DWM, acessibilidade, scripts de desktop ou argumentos D3D11.
+- backend/TestarEncerramento.ps1 reproduziu 0xC0000005 na versão antiga. A nova passou em três rodadas WM_CLOSE, Alt+F4 com chat aberto e Sair pelo menu, com código zero e sem evento 1000 para Conversa65. Testados Qwen, encerramento dos serviços, transparência, janela no topo, click-through dentro e fora do painel, sono manual e despertar. 22 testes Python passaram. Microfone, TTS, arraste e sono automático não foram revalidados nesta versão.
+
+### Conversa65 R2 e regressões
+
+- Usar Builds/Conversa65R2/IniciarMiku.bat (--continuous65r2). A versão anterior permanece disponível. ConversationLoop e ChatDictation ajustam a detecção de pausa e o ganho. Pausa, Concluir ou limite de 20 s iniciam a transcrição. Encerrar cancela a captura. O modo exige ativação a cada sessão.
+- Conversa65 original registrou arraste, soltura e reprodução TTS. Em cópia Windows 6.5 isolada com áudio sintético, pausa, limite simulado e Concluir geraram uma resposta cada. Silêncio e cancelamento não enviaram mensagens. Cinco vogais, repouso da boca e retorno da escuta após a reprodução foram medidos. A R2 de uso normal foi compilada sem a simulação.
+- Outra cópia Windows com energia e inatividade simuladas confirmou Idle aos 296 s, Sleeping aos 302 s, recuperação, despertar ao cruzar 95%, sono com energia crítica e sono manual mantido a 100%. Não foi medido um ciclo integral em tempo real.
+
+### Conversa65 R3
+
+- Iniciar por Builds/Conversa65R3/IniciarMiku.bat (--continuous65r3). Mantidos os launchers anteriores. A R2 detectou atividade com o microfone real, mas o Vosk retornou texto vazio. O backend agora tenta o faster-whisper 1.2.1 local em CPU int8 com filtro de voz se o Vosk não retornar texto e Builds/LocalAI/whisper-small estiver instalado. Sem download em execução. A R2 com esse backend registrou transcrição ao atingir o limite e o usuário confirmou resposta no histórico.
+- R3 compilada no Unity 6000.5.11f1. A detecção considera também a queda sustentada em relação ao volume médio da fala. Teste isolado do detector com ruído constante e fala três vezes mais alta reconheceu a pausa em cerca de 1,25 s e ignorou uma pausa de 700 ms. Os 25 testes do backend passaram. No endpoint local, frase sintética a 1% do volume, vazia no Vosk, foi reconhecida pelo Whisper. Silêncio e ruído sintético retornaram texto vazio no teste dos reconhecedores.
+
+- Na R3 com microfone real, o Player.log registrou dois turnos consecutivos com fim por pausa, transcrição e retomada da escuta, seguidos de encerramento pelo botão. A precisão das frases depende do ambiente e do modelo.
+
 ## Plano original de animações espontâneas e personalidade dinâmica (referência)
 
 Não reinicie o projeto. Continue a partir da base acima.

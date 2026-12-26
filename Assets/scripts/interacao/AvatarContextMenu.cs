@@ -212,7 +212,7 @@ namespace MikuAssistant.Interaction
         {
             status.text = assistant.CurrentState + "   /   Tamanho " + Mathf.RoundToInt(size*100) + "%";
             labels[0].text = chat ? "Conversar" : "Conversar (indisponível)";
-            labels[1].text = "Escutar                             Em breve";
+            labels[1].text = chat ? "Ditado: Conversar > Falar" : "Ditado indisponível";
             labels[2].text = assistant.CurrentState == AssistantState.Dancing ? "Parar de dançar" : "Dançar";
             labels[3].text = assistant.CurrentState == AssistantState.Sleeping ? "Acordar" : "Dormir";
             labels[4].text = "Diminuir tamanho    -10%";

@@ -10,8 +10,9 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "Builds" / "LocalAI"
-BUILD = ("Voz" if "--voice" in sys.argv else "Reacoes" if "--reactions" in sys.argv else "Memoria" if "--memory" in sys.argv
-         else "Personalidade" if "--personality" in sys.argv else "ChatLocal")
+BUILDS = {"--continuous65r3": "Conversa65R3", "--continuous65r2": "Conversa65R2", "--continuous65": "Conversa65", "--continuous": "Conversa", "--dictation": "Ditado", "--voice": "Voz",
+          "--reactions": "Reacoes", "--memory": "Memoria", "--personality": "Personalidade"}
+BUILD = next((folder for flag, folder in BUILDS.items() if flag in sys.argv), "ChatLocal")
 PLAYER = ROOT / "Builds" / BUILD / "ai waifu.exe"
 OLLAMA = BASE / "ollama" / "ollama.exe"
 
